@@ -1,7 +1,9 @@
 "use client";
 import Image from "next/image";
 import React from "react";
-import { GEMS, ROWS, COLUMNS } from "@/constants";
+import { ROWS, COLUMNS } from "@/constants";
+import { getRandomGem } from "@/lib/gems";
+import { isValidSwap } from "@/lib/move";
 
 export default function Home() {
   const [gridGems, setGridGems] = React.useState<string[][]>([]);
@@ -14,9 +16,7 @@ export default function Home() {
     for (let i = 0; i < ROWS; i++) {
       const row = [];
       for (let j = 0; j < COLUMNS; j++) {
-        const randomNumber = Math.floor(Math.random() * GEMS.length);
-        const randomGem = GEMS[randomNumber];
-        row.push(randomGem);
+        row.push(getRandomGem());
       }
       grid.push(row);
     }
@@ -28,7 +28,9 @@ export default function Home() {
   }
 
   function drop(row: number, col: number) {
-    swapGems(draggedGem, [row, col]);
+    if (isValidSwap(draggedGem, [row, col])) {
+      swapGems(draggedGem, [row, col]);
+    }
   }
 
   function swapGems(source: number[], target: number[]) {
