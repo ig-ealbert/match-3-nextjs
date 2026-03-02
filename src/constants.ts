@@ -6,4 +6,4 @@ export const GEMS = [
   "purple.png",
 ];
 export const ROWS = 6;
-export const COLUMNS = 8;
+export const COLUMNS = 6;
