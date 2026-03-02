@@ -7,6 +7,8 @@ export default function Home() {
   const [gridGems, setGridGems] = React.useState<string[][]>([]);
   React.useEffect(initializeGrid, []);
 
+  const [draggedGem, setDraggedGem] = React.useState<number[]>([]);
+
   function initializeGrid() {
     const grid = [];
     for (let i = 0; i < ROWS; i++) {
@@ -21,12 +23,23 @@ export default function Home() {
     setGridGems(grid);
   }
 
-  function dragStart() {
-    // TODO;
+  function dragStart(row: number, col: number) {
+    setDraggedGem([row, col]);
   }
 
-  function drop() {
-    // TODO;
+  function drop(row: number, col: number) {
+    swapGems(draggedGem, [row, col]);
+  }
+
+  function swapGems(source: number[], target: number[]) {
+    if (source.length === 2 && target.length === 2) {
+      const newGrid = structuredClone(gridGems);
+      const tempGem = gridGems[source[0]][source[1]];
+      newGrid[source[0]][source[1]] = newGrid[target[0]][target[1]];
+      newGrid[target[0]][target[1]] = tempGem;
+      setGridGems(newGrid);
+      setDraggedGem([]);
+    }
   }
 
   return (
@@ -43,11 +56,11 @@ export default function Home() {
                     height={50}
                     width={50}
                     draggable={true}
-                    onDragStart={dragStart}
+                    onDragStart={() => dragStart(rowIndex, colIndex)}
                     onDragOver={(e) => e.preventDefault()}
                     onDragEnter={(e) => e.preventDefault()}
                     onDragLeave={(e) => e.preventDefault()}
-                    onDrop={drop}
+                    onDrop={() => drop(rowIndex, colIndex)}
                   />
                 </td>
               ))}
