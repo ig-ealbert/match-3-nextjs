@@ -4,6 +4,8 @@ import React from "react";
 import { ROWS, COLUMNS } from "@/constants";
 import { getRandomGem } from "@/lib/gems";
 import { isValidSwap } from "@/lib/move";
+import { replace } from "@/lib/replace";
+import { crush } from "@/lib/crush";
 
 export default function Home() {
   const [gridGems, setGridGems] = React.useState<string[][]>([]);
@@ -39,8 +41,10 @@ export default function Home() {
       const tempGem = gridGems[source[0]][source[1]];
       newGrid[source[0]][source[1]] = newGrid[target[0]][target[1]];
       newGrid[target[0]][target[1]] = tempGem;
-      setGridGems(newGrid);
       setDraggedGem([]);
+      const crushed = crush(newGrid);
+      const replaced = replace(crushed);
+      setGridGems(replaced);
     }
   }
 

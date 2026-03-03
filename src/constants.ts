@@ -5,5 +5,6 @@ export const GEMS = [
   "yellow.png",
   "purple.png",
 ];
+export const EMPTY = "empty.png";
 export const ROWS = 6;
 export const COLUMNS = 6;
