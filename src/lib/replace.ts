@@ -13,20 +13,21 @@ export function replace(board: string[][]) {
   return board;
 }
 
-function fall(board: string[][]) {
-  for (let col = board[0].length - 1; col > 0; col--) {
-    for (let row = board.length - 1; row > 0; row--) {
-      if (board[row][col] === EMPTY) {
+export function fall(board: string[][]) {
+  let fallen = board.map((row) => row.slice());
+  for (let col = fallen[0].length - 1; col >= 0; col--) {
+    for (let row = fallen.length - 1; row > 0; row--) {
+      if (fallen[row][col] === EMPTY) {
         let k = row - 1;
-        let pieceToFall = board[k][col];
+        let pieceToFall = fallen[k][col];
         while (pieceToFall === EMPTY && k > 0) {
           k--;
-          pieceToFall = board[k][col];
+          pieceToFall = fallen[k][col];
         }
-        board[row][col] = pieceToFall;
-        board[k][col] = EMPTY;
+        fallen[row][col] = pieceToFall;
+        fallen[k][col] = EMPTY;
       }
     }
   }
-  return board;
+  return fallen;
 }

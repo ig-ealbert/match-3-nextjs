@@ -3,6 +3,8 @@ import Image from "next/image";
 import React from "react";
 import { initializeGrid } from "@/lib/gems";
 import { isValidSwap, swapGems } from "@/lib/move";
+import { replace } from "@/lib/replace";
+import { crush } from "@/lib/crush";
 
 export default function Home() {
   const [gridGems, setGridGems] = React.useState<string[][]>([]);
@@ -16,7 +18,10 @@ export default function Home() {
 
   function drop(row: number, col: number) {
     if (isValidSwap(draggedGem, [row, col])) {
-      setGridGems(swapGems(gridGems, draggedGem, [row, col]));
+      const swapped = swapGems(gridGems, draggedGem, [row, col]);
+      const crushed = crush(swapped);
+      const replaced = replace(crushed);
+      setGridGems(replaced);
       setDraggedGem([]);
     }
   }
